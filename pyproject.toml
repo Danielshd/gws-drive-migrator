@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gws-drive-migrator"
+version = "0.1.0"
+description = "Safely migrate a Google shared drive into another shared drive: dry run, permission re-grant, verification gate"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Daniel Shaday" }]
+dependencies = ["google-api-python-client>=2.100", "google-auth>=2.20"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+drive-migrate = "drive_migrator.cli:main"
+
+[tool.setuptools]
+packages = ["drive_migrator"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+# E/F: errors, I: import order, UP: modern syntax, B: common bugs, S: security (bandit), SIM: simplify
+select = ["E", "F", "I", "UP", "B", "S", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "S105", "S106"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
